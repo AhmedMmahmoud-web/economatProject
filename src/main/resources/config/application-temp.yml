@@ -1,0 +1,7 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  liquibase:
+    drop-first: true
+    enabled: true

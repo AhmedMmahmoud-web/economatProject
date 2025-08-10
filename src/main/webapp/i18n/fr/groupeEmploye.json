@@ -1,0 +1,27 @@
+{
+  "economatApp": {
+    "groupeEmploye": {
+      "home": {
+        "title": "GroupeEmployes",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Groupe Employe",
+        "createOrEditLabel": "Créer ou éditer un Groupe Employe",
+        "search": "Recherche pour Groupe Employe",
+        "notFound": "Aucun Groupe Employe trouvé"
+      },
+      "created": "Un nouveau Groupe Employe a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Groupe Employe avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Groupe Employe avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Groupe Employe {{ id }} ?"
+      },
+      "detail": {
+        "title": "Groupe Employe"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "description": "Description",
+      "ordreDistribution": "Ordre Distribution"
+    }
+  }
+}

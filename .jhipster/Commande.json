@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "changelogDate": "20250718104302"
+  },
+  "applications": ["economat"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "numeroCommande",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "dateCommande",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "montantTotal",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Commande",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "matricule",
+      "otherEntityName": "employee",
+      "relationshipName": "employee",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "serviceImpl"
+}

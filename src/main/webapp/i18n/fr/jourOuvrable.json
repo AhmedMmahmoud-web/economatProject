@@ -1,0 +1,28 @@
+{
+  "economatApp": {
+    "jourOuvrable": {
+      "home": {
+        "title": "JourOuvrables",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Jour Ouvrable",
+        "createOrEditLabel": "Créer ou éditer un Jour Ouvrable",
+        "search": "Recherche pour Jour Ouvrable",
+        "notFound": "Aucun Jour Ouvrable trouvé"
+      },
+      "created": "Un nouveau Jour Ouvrable a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Jour Ouvrable avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Jour Ouvrable avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Jour Ouvrable {{ id }} ?"
+      },
+      "detail": {
+        "title": "Jour Ouvrable"
+      },
+      "id": "ID",
+      "mois": "Mois",
+      "annee": "Annee",
+      "joursOuvrables": "Jours Ouvrables",
+      "date": "Date"
+    }
+  }
+}

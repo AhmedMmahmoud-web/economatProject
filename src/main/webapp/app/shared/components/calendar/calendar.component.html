@@ -1,0 +1,61 @@
+<div class="calendar-container">
+  <div class="calendar-header">
+    <button class="btn btn-sm btn-outline-primary me-2" (click)="previousMonth()" [disabled]="loading">
+      <fa-icon [icon]="faChevronLeft"></fa-icon>
+    </button>
+    <h4 class="mb-0">{{ getMonthName() | titlecase }}</h4>
+    <button class="btn btn-sm btn-outline-primary ms-2" (click)="nextMonth()" [disabled]="loading">
+      <fa-icon [icon]="faChevronRight"></fa-icon>
+    </button>
+  </div>
+
+  <div class="calendar-legend mt-3 mb-3">
+    <div class="legend-item">
+      <span class="legend-color ouvrable"></span>
+      <span>Jour ouvrable</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color weekend-ouvrable"></span>
+      <span>Weekend ouvrable</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color weekend"></span>
+      <span>Weekend</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color ferie"></span>
+      <span>Férié</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color non-ouvrable"></span>
+      <span>Non ouvrable</span>
+    </div>
+  </div>
+
+  <ngb-datepicker
+    #dp
+    [displayMonths]="1"
+    [dayTemplate]="t"
+    [navigation]="'select'"
+    [showWeekNumbers]="false"
+    [outsideDays]="'hidden'"
+    [startDate]="{ year: year, month: month + 1, day: 1 }"
+    (navigate)="onDateSelect($event)"
+  >
+  </ngb-datepicker>
+
+  <ng-template #t let-date="date" let-currentMonth="currentMonth" let-selected="selected">
+    <div
+      class="day"
+      [class.disabled]="!currentMonth || loading"
+      [class.active]="selected"
+      [class.weekend]="getDayClass(date).includes('weekend') && !getDayClass(date).includes('ouvrable')"
+      [class.ouvrable]="getDayClass(date).includes('ouvrable') && !getDayClass(date).includes('weekend')"
+      [class.weekend-ouvrable]="getDayClass(date).includes('weekend-ouvrable')"
+      [class.ferie]="getDayClass(date).includes('ferie')"
+      [class.non-ouvrable]="getDayClass(date).includes('non-ouvrable')"
+    >
+      {{ date.day }}
+    </div>
+  </ng-template>
+</div>

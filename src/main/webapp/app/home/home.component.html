@@ -1,0 +1,159 @@
+<div class="row">
+  <div class="col-md-3">
+    <span class="hipster img-fluid rounded"></span>
+  </div>
+
+  <div class="col-md-9">
+
+    @if (account() !== null) {
+      <div class="alert alert-success">
+        @if (account(); as accountRef) {
+          <span id="home-logged-message" jhiTranslate="home.logged.message" [translateValues]="{ username: accountRef.login }">
+            Vous êtes connecté en tant que &quot;{{ accountRef.login }}&quot;.
+          </span>
+        }
+      </div>
+
+    <div class="alert alert-info text-center">
+      📌 Cette plateforme permet de gérer les commandes, les distributions et les quotas de vos employés.
+    </div>
+
+      <!-- Cartes de statistiques -->
+      <div class="row mt-4">
+        <!-- Employés -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+          <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+              <div class="row no-gutters align-items-center">
+                <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                    👥Employés
+                  </div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                    {{ stats()?.totalEmployees || 0 }}
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <i class="fas fa-users fa-2x text-gray-300"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Groupes d'employés -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+          <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+              <div class="row no-gutters align-items-center">
+                <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                    👥Groupes
+                  </div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                    {{ stats()?.totalGroupes || 0 }}
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <i class="fas fa-user-group fa-2x text-gray-300"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Populations -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+          <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+              <div class="row no-gutters align-items-center">
+                <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                    👥Populations
+                  </div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                    {{ stats()?.totalPopulations || 0 }}
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <i class="fas fa-users-rectangle fa-2x text-gray-300"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commandes -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+          <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+              <div class="row no-gutters align-items-center">
+                <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                    📦Commandes
+                  </div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                    {{ stats()?.totalCommandes || 0 }}
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <i class="fas fa-file-invoice fa-2x text-gray-300"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produits -->
+        <div class="col-xl-2 col-md-4 col-sm-6 mb-4">
+          <div class="card border-left-danger shadow h-100 py-2">
+            <div class="card-body">
+              <div class="row no-gutters align-items-center">
+                <div class="col mr-2">
+                  <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                    📦Produits
+                  </div>
+                  <div class="h5 mb-0 font-weight-bold text-gray-800">
+                    {{ stats()?.totalProduits || 0 }}
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <i class="fas fa-box fa-2x text-gray-300"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendrier des jours ouvrables et fériés -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="card shadow mb-4">
+            <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">Calendrier des jours ouvrables et fériés</h6>
+            </div>
+            <div class="card-body">
+              <jhi-calendar></jhi-calendar>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="alert alert-warning">
+        <span jhiTranslate="global.messages.info.authenticated.prefix">Si vous voulez vous </span>
+        <a class="alert-link" (click)="login()" jhiTranslate="global.messages.info.authenticated.link">connecter</a>
+        <span jhiTranslate="global.messages.info.authenticated.suffix">
+          , vous pouvez utiliser les comptes par défaut : <br />
+          - Administrateur (nom d&apos;utilisateur=&quot;admin&quot; et mot de passe =&quot;admin&quot;) <br />
+          - Utilisateur (nom d&apos;utilisateur=&quot;user&quot; et mot de passe =&quot;user&quot;).
+        </span>
+      </div>
+
+      <div class="alert alert-warning">
+        <span jhiTranslate="global.messages.info.register.noaccount">Vous n&apos;avez pas encore de compte ?</span>&nbsp;
+        <a class="alert-link" routerLink="/account/register" jhiTranslate="global.messages.info.register.link">Créer un compte</a>
+      </div>
+    }
+  </div>
+</div>

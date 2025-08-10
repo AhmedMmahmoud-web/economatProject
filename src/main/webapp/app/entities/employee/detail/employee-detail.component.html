@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (employee(); as employeeRef) {
+      <div>
+        <h2 data-cy="employeeDetailsHeading"><span jhiTranslate="economatApp.employee.detail.title">Employee</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ employeeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.employee.nom">Nom</span></dt>
+          <dd>
+            <span>{{ employeeRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.employee.prenom">Prenom</span></dt>
+          <dd>
+            <span>{{ employeeRef.prenom }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.employee.email">Email</span></dt>
+          <dd>
+            <span>{{ employeeRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.employee.matricule">Matricule</span></dt>
+          <dd>
+            <span>{{ employeeRef.matricule }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.employee.tel">Tel</span></dt>
+          <dd>
+            <span>{{ employeeRef.tel }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.employee.population">Population</span></dt>
+          <dd>
+            @if (employee()!.population) {
+              <div>
+                <a [routerLink]="['/population', employee()!.population?.id, 'view']">{{ employeeRef.population?.nom }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="economatApp.employee.groupe">Groupe</span></dt>
+          <dd>
+            @if (employee()!.groupe) {
+              <div>
+                <a [routerLink]="['/groupe-employe', employee()!.groupe?.id, 'view']">{{ employeeRef.groupe?.nom }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/employee', employeeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

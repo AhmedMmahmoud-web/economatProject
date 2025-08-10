@@ -1,0 +1,107 @@
+application {
+  config {
+    baseName economat,
+    applicationType monolith,
+    packageName com.snim.economat,
+    authenticationType jwt,
+    prodDatabaseType mysql,
+    devDatabaseType mysql,
+    buildTool maven,
+    searchEngine elasticsearch,
+    serviceDiscoveryType false,
+    enableTranslation true,
+    nativeLanguage fr,
+    languages [fr, en],
+    clientFramework angular
+}
+  entities *
+}
+
+entity Employee {
+    nom String required,
+    prenom String required,
+    email String required unique,
+    matricule Integer required unique,
+    tel Integer required ,
+    
+
+}
+
+entity Population {
+    nom String required unique,
+    description String,
+    quotaMensuel Integer required min(0),
+    
+}
+
+entity GroupeEmploye {
+    nom String required unique,
+    description String,
+    ordreDistribution Integer required min(1),
+   
+}
+
+entity Produit {
+    nom String required,
+    description String,
+    prix BigDecimal required min(0),
+    stock Integer required min(0),
+    
+    
+}
+
+entity JourOuvrable {
+    mois Integer required min(1) max(12),
+    annee Integer required min(2020),
+    joursOuvrables String required, // Format JSON des jours ouvrables
+    date LocalDate required,
+    
+}
+
+entity JourFerie {
+    nom String required,
+    date LocalDate required,
+    recurrent Boolean required,
+    
+}
+
+entity Commande {
+    numeroCommande String required unique,
+    dateCommande LocalDate required,
+    montantTotal BigDecimal required min(0),
+  
+}
+
+
+
+entity LigneCommande {
+    quantite Integer required min(1),
+    prixUnitaire BigDecimal required min(0),
+    montantLigne BigDecimal required min(0)
+}
+
+entity Facture {
+    numeroFacture String required unique,
+    dateFacture LocalDate required,
+    montantHT BigDecimal required min(0),
+    montantTTC BigDecimal required min(0),
+    tauxTVA BigDecimal required min(0),
+   
+}
+
+
+
+relationship ManyToOne {
+    Employee{population(nom)} to Population,
+    Employee{groupe(nom)} to GroupeEmploye,
+    Commande{employee(matricule)} to Employee,
+    LigneCommande{commande(numeroCommande)} to Commande,
+    LigneCommande{produit(nom)} to Produit,
+    Facture{commande(numeroCommande)} to Commande
+}
+
+
+paginate all with pagination
+dto all with mapstruct
+service all with serviceImpl
+filter *

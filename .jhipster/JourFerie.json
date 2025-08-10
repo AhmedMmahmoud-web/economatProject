@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "changelogDate": "20250718104301"
+  },
+  "applications": ["economat"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nom",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "date",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "recurrent",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "JourFerie",
+  "pagination": "pagination",
+  "relationships": [],
+  "service": "serviceImpl"
+}

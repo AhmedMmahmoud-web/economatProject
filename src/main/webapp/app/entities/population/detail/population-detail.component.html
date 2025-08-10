@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (population(); as populationRef) {
+      <div>
+        <h2 data-cy="populationDetailsHeading"><span jhiTranslate="economatApp.population.detail.title">Population</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ populationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.population.nom">Nom</span></dt>
+          <dd>
+            <span>{{ populationRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.population.description">Description</span></dt>
+          <dd>
+            <span>{{ populationRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.population.quotaMensuel">Quota Mensuel</span></dt>
+          <dd>
+            <span>{{ populationRef.quotaMensuel }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/population', populationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

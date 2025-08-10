@@ -1,0 +1,27 @@
+{
+  "economatApp": {
+    "population": {
+      "home": {
+        "title": "Populations",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Population",
+        "createOrEditLabel": "Créer ou éditer un Population",
+        "search": "Recherche pour Population",
+        "notFound": "Aucun Population trouvé"
+      },
+      "created": "Un nouveau Population a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Population avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Population avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Population {{ id }} ?"
+      },
+      "detail": {
+        "title": "Population"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "description": "Description",
+      "quotaMensuel": "Quota Mensuel"
+    }
+  }
+}

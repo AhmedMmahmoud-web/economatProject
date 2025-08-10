@@ -1,0 +1,4 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    snim.economat.config.SqlTestContainersSpringContextCustomizerFactory,com.\
+    snim.economat.config.SqlTestContainersSpringContextCustomizerFactory,com.\
+    snim.economat.config.TestContainersSpringContextCustomizerFactory

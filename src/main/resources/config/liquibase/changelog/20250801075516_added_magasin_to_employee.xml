@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20250801075516-1" author="jhipster">
+        <addColumn tableName="employee">
+            <column name="magasin" type="varchar(255)" />
+        </addColumn>
+    </changeSet>
+    
+    <changeSet id="20250801075516-2" author="jhipster">
+        <addNotNullConstraint 
+            tableName="employee"
+            columnName="magasin"
+            columnDataType="varchar(255)"
+            defaultValue="PRINCIPAL"/>
+    </changeSet>
+</databaseChangeLog>

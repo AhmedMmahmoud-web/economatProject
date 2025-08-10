@@ -1,0 +1,148 @@
+<div class="container py-4">
+    <div *ngIf="saveErrorMessage" class="alert alert-danger alert-dismissible fade show d-flex align-items-center" role="alert">
+  <fa-icon [icon]="faBan" class="me-2"></fa-icon>
+  <div>{{ saveErrorMessage }}</div>
+  <button type="button" class="btn-close" aria-label="Close" (click)="saveErrorMessage = null"></button>
+</div>
+<form [formGroup]="commandeForm" (ngSubmit)="save()" novalidate>
+      <div class="mb-4">
+        <h3 class="fw-bold">
+          <fa-icon [icon]="commandeForm.get('id')?.value ? faEdit : faPlus"></fa-icon>
+          {{ commandeForm.get('id')?.value ? 'Modifier une commande' : 'Nouvelle commande' }}
+        </h3>
+      </div>
+  
+      <!-- EMPLOYE SELECTION + QUOTA -->
+      <div class="card mb-4">
+        <div class="card-header bg-light">
+          <strong><fa-icon [icon]="faUser"></fa-icon> Informations Employé</strong>
+        </div>
+        <div class="card-body row g-3 align-items-center">
+          <div class="col-md-6">
+            <label for="field_employee" class="form-label">Employé</label>
+            <ng-select
+              id="field_employee"
+              [items]="employees"
+              bindLabel="nom"
+              bindValue="id"
+              placeholder="Sélectionner un employé"
+              formControlName="matricule"
+              [loading]="loadingEmployees"
+              [typeahead]="employeeInput$"
+              (search)="onEmployeeSearch($event)"
+              class="form-control p-0">
+              <ng-template ng-option-tmp let-item="item">
+                {{ item.nom }} {{ item.prenom }} ({{ item.matricule }})
+              </ng-template>
+            </ng-select>
+          </div>
+  
+          <div class="col-md-6">
+            <div *ngIf="selectedEmployee && quotaRestant !== null">
+              <p class="mb-2">
+                <strong>Quota initial :</strong>
+                <span class="badge bg-primary">{{ selectedEmployee.quotaMensuel | number }} MRO</span>
+              </p>
+              <p class="mb-0">
+                <strong>Quota restant :</strong>
+                <span
+                  class="badge"
+                  [class.bg-success]="quotaRestant >= 0"
+                  [class.bg-danger]="quotaRestant < 0"
+                >
+                  {{ quotaRestant | number }} MRO
+                </span>
+                <span *ngIf="quotaRestant < 0" class="text-danger ms-2 small">
+                  ({{ getQuotaDepassement() | number }} MRO dépassés)
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- LIGNES DE COMMANDE -->
+      <div class="card mb-4">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+          <strong><fa-icon [icon]="faList"></fa-icon> Lignes de commande</strong>
+          <button type="button" class="btn btn-sm btn-outline-primary" (click)="addLigne()">
+            <fa-icon [icon]="faPlus"></fa-icon> Ajouter un produit
+          </button>
+        </div>
+  
+        <div class="card-body" formArrayName="lignes">
+          <div
+            *ngFor="let ligne of lignes.controls; let i = index"
+            [formGroupName]="i"
+            class="border rounded p-3 mb-3"
+          >
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label class="form-label">Produit</label>
+                <ng-select
+                  [items]="produits"
+                  bindLabel="nom"
+                  formControlName="produit"
+                  [compareWith]="compareProduits"
+                  (change)="onProduitSelect($event, i)"
+                  placeholder="Produit"
+                  class="form-control p-0"
+                ></ng-select>
+              </div>
+  
+              <div class="col-md-2">
+                <label class="form-label">Quantité</label>
+                <input
+                  type="number"
+                  class="form-control text-end"
+                  formControlName="quantite"
+                  min="1"
+                  (input)="updateLigneMontant(i)"
+                />
+              </div>
+  
+              <div class="col-md-3">
+                <label class="form-label">Montant</label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control text-end"
+                    [value]="ligne.get('prix')?.value * ligne.get('quantite')?.value | number:'1.2-2'"
+                    readonly
+                  />
+                  <span class="input-group-text">MRO</span>
+                </div>
+              </div>
+  
+              <div class="col-md-2">
+                <label class="form-label d-block">Action</label>
+                <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeLigne(i)">
+                  <fa-icon [icon]="faTrash"></fa-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- MONTANT TOTAL -->
+      <div class="card mb-4">
+        <div class="card-body text-end">
+          <h5 class="fw-bold">Montant total : {{ calculateMontantTotal() | number:'1.2-2' }} MRO</h5>
+        </div>
+      </div>
+  
+      <!-- ACTIONS -->
+      <div class="text-end">
+        <button type="button" class="btn btn-secondary me-2" (click)="previousState()">
+          <fa-icon [icon]="faArrowLeft"></fa-icon> Annuler
+        </button>
+        <button type="submit" class="btn btn-success" [disabled]="commandeForm.invalid || isSaving">
+          <fa-icon *ngIf="!isSaving" [icon]="faSave"></fa-icon>
+          <span *ngIf="isSaving" class="spinner-border spinner-border-sm me-2"></span>
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+  

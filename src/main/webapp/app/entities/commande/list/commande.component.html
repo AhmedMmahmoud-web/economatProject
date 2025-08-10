@@ -1,0 +1,181 @@
+<div>
+  <h2 id="page-heading" data-cy="CommandeHeading">
+    <span jhiTranslate="economatApp.commande.home.title">Commandes</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="economatApp.commande.home.refreshListLabel">Actualiser la liste</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-commande"
+        [routerLink]="['/commande/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span class="hidden-sm-down" jhiTranslate="economatApp.commande.home.createLabel">Créer un nouveau Commande</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <form class="row g-2 align-items-center mb-3">
+    <div class="col-auto">
+      <label for="startDate" class="form-label">Date début</label>
+      <input type="date" id="startDate" class="form-control" [(ngModel)]="startDate" name="startDate" />
+    </div>
+    <div class="col-auto">
+      <label for="endDate" class="form-label">Date fin</label>
+      <input type="date" id="endDate" class="form-control" [(ngModel)]="endDate" name="endDate" />
+    </div>
+    <div class="col-auto mt-4">
+      <button type="button" class="btn btn-primary" (click)="filterByDate()">Filtrer</button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="clearDateFilter()">Réinitialiser</button>
+    </div>
+  </form>
+
+  <form name="searchForm" class="row row-cols-sm-auto align-items-center">
+    <div class="col-sm-12">
+      <div class="input-group w-100 mt-3">
+        <label class="visually-hidden" for="currentSearch" jhiTranslate="economatApp.commande.home.search">Recherche pour Commande</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="currentSearch"
+          id="currentSearch"
+          name="currentSearch"
+          placeholder="{{ 'economatApp.commande.home.search' | translate }}"
+        />
+
+        <button class="btn btn-info" (click)="search(currentSearch)">
+          <fa-icon icon="search"></fa-icon>
+        </button>
+
+        @if (currentSearch) {
+          <button class="btn btn-danger" (click)="search('')">
+            <fa-icon icon="trash-alt"></fa-icon>
+          </button>
+        }
+      </div>
+    </div>
+  </form>
+
+  <jhi-filter [filters]="filters" />
+
+  @if (commandes().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="economatApp.commande.home.notFound">Aucun Commande trouvé</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numeroCommande">
+              <div class="d-flex">
+                <span jhiTranslate="economatApp.commande.numeroCommande">Numero Commande</span>
+                @if (!currentSearch) {
+                  <fa-icon class="p-1" icon="sort"></fa-icon>
+                }
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateCommande">
+              <div class="d-flex">
+                <span jhiTranslate="economatApp.commande.dateCommande">Date Commande</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montantTotal">
+              <div class="d-flex">
+                <span jhiTranslate="economatApp.commande.montantTotal">Montant Total</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="employee.matricule">
+              <div class="d-flex">
+                <span jhiTranslate="economatApp.commande.employee">Employee</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (commande of commandes(); track trackId(commande)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/commande', commande.id, 'view']">{{ commande.id }}</a>
+              </td>
+              <td>{{ commande.numeroCommande }}</td>
+              <td>{{ commande.dateCommande | formatMediumDate }}</td>
+              <td>{{ commande.montantTotal }}</td>
+              <td>
+                @if (commande.employee) {
+                  <div>
+                    <a [routerLink]="['/employee', commande.employee.id, 'view']">{{ commande.employee.matricule }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button (click)="generatePdf(commande)" class="btn btn-secondary btn-sm me-1" [disabled]="isLoading">
+                    <fa-icon [icon]="['fas', 'file-pdf']"></fa-icon>
+                    <span class="d-none d-md-inline">PDF</span>
+                  </button>
+
+                  <a [routerLink]="['/commande', commande.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Voir</span>
+                  </a>
+
+                  <a [routerLink]="['/commande', commande.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editer</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(commande)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Supprimer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (commandes().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

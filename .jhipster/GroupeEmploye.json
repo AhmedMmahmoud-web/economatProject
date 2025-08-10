@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "changelogDate": "20250718104258"
+  },
+  "applications": ["economat"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nom",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "ordreDistribution",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "1"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "GroupeEmploye",
+  "pagination": "pagination",
+  "relationships": [],
+  "service": "serviceImpl"
+}

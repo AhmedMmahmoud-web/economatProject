@@ -1,0 +1,27 @@
+{
+  "economatApp": {
+    "groupeEmploye": {
+      "home": {
+        "title": "Groupe Employes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Groupe Employe",
+        "createOrEditLabel": "Create or edit a Groupe Employe",
+        "search": "Search for Groupe Employe",
+        "notFound": "No Groupe Employes found"
+      },
+      "created": "A new Groupe Employe is created with identifier {{ param }}",
+      "updated": "A Groupe Employe is updated with identifier {{ param }}",
+      "deleted": "A Groupe Employe is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Groupe Employe {{ id }}?"
+      },
+      "detail": {
+        "title": "Groupe Employe"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "description": "Description",
+      "ordreDistribution": "Ordre Distribution"
+    }
+  }
+}

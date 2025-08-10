@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (groupeEmploye(); as groupeEmployeRef) {
+      <div>
+        <h2 data-cy="groupeEmployeDetailsHeading"><span jhiTranslate="economatApp.groupeEmploye.detail.title">Groupe Employe</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ groupeEmployeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.groupeEmploye.nom">Nom</span></dt>
+          <dd>
+            <span>{{ groupeEmployeRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.groupeEmploye.description">Description</span></dt>
+          <dd>
+            <span>{{ groupeEmployeRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.groupeEmploye.ordreDistribution">Ordre Distribution</span></dt>
+          <dd>
+            <span>{{ groupeEmployeRef.ordreDistribution }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/groupe-employe', groupeEmployeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

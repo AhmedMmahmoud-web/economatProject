@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20250718104300"
+  },
+  "applications": ["economat"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "mois",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min", "max"],
+      "fieldValidateRulesMax": "12",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "annee",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "2020"
+    },
+    {
+      "fieldName": "joursOuvrables",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "date",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "JourOuvrable",
+  "pagination": "pagination",
+  "relationships": [],
+  "service": "serviceImpl"
+}

@@ -1,0 +1,27 @@
+{
+  "economatApp": {
+    "jourFerie": {
+      "home": {
+        "title": "Jour Feries",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Jour Ferie",
+        "createOrEditLabel": "Create or edit a Jour Ferie",
+        "search": "Search for Jour Ferie",
+        "notFound": "No Jour Feries found"
+      },
+      "created": "A new Jour Ferie is created with identifier {{ param }}",
+      "updated": "A Jour Ferie is updated with identifier {{ param }}",
+      "deleted": "A Jour Ferie is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Jour Ferie {{ id }}?"
+      },
+      "detail": {
+        "title": "Jour Ferie"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "date": "Date",
+      "recurrent": "Recurrent"
+    }
+  }
+}

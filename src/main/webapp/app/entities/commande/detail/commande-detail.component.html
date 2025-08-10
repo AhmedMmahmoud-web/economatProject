@@ -1,0 +1,87 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (commande(); as commandeRef) {
+      <div>
+        <h2 data-cy="commandeDetailsHeading"><span jhiTranslate="economatApp.commande.detail.title">Commande</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ commandeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.commande.numeroCommande">Numero Commande</span></dt>
+          <dd>
+            <span>{{ commandeRef.numeroCommande }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.commande.dateCommande">Date Commande</span></dt>
+          <dd>
+            <span>{{ commandeRef.dateCommande | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.commande.montantTotal">Montant Total</span></dt>
+          <dd>
+            <span>{{ commandeRef.montantTotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="economatApp.commande.employee">Employee</span></dt>
+          <dd>
+            @if (commande()!.employee) {
+              <div>
+                <a [routerLink]="['/employee', commande()!.employee?.id, 'view']">{{ commandeRef.employee?.matricule }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <h4 jhiTranslate="economatApp.ligneCommande.home.title">Produits commandés</h4>
+        
+        @if (lignesCommande$) {
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th jhiTranslate="economatApp.ligneCommande.produit">Produit</th>
+                  <th jhiTranslate="economatApp.ligneCommande.quantite">Quantité</th>
+                  <th jhiTranslate="economatApp.ligneCommande.prixUnitaire">Prix unitaire</th>
+                  <th jhiTranslate="economatApp.ligneCommande.montantLigne">Montant</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ligne of lignesCommande$ | async; track ligne.id) {
+                  <tr>
+                    <td>{{ ligne.produit?.nom }}</td>
+                    <td>{{ ligne.quantite }}</td>
+                    <td class="text-end">{{ ligne.prixUnitaire | number:'1.2-2' }} MRO</td>
+                    <td class="text-end">{{ ligne.montantLigne | number:'1.2-2' }} MRO</td>
+                  </tr>
+                }
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="text-end fw-bold">Total commande :</td>
+                  <td class="text-end fw-bold">{{ montantTotal | number:'1.2-2' }} MRO</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        } @else {
+          <div class="alert alert-info" jhiTranslate="economatApp.ligneCommande.home.notFound">Aucun produit trouvé</div>
+        }
+
+        <div class="mt-4">
+          <button type="submit" (click)="previousState()" class="btn btn-info me-2" data-cy="entityDetailsBackButton">
+            <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+          </button>
+
+          <button type="button" [routerLink]="['/commande', commandeRef.id, 'edit']" class="btn btn-primary">
+            <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
